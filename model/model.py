@@ -96,6 +96,6 @@ class Model:
         """
         result=[]
         for u, v, data in self.G.edges(data=True):
-            result.append(f"{u} - {v} - {data['peso']:.2f}")
+            result.append(f"[{u} -> {v}] -- Importo medio per bonifico: € {data['peso']:.2f}")
 
         return result
