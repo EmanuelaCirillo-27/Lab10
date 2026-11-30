@@ -31,7 +31,8 @@ class DAO:
         try:
             cursor = conn.cursor(dictionary=True)
             try:
-
+                # Raggruppo i bonifici per coppia di filiali (LEAST/GREATEST)
+                # e calcolo somma e numero di bonifici per ciascuna coppia
                 query = """SELECT LEAST(id_filiale_origine,id_filiale_destinazione) as origine,
                                     GREATEST(id_filiale_origine,id_filiale_destinazione) as arrivo,
                                     SUM(importo) AS somma,
